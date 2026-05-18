@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Teran Anuhas | Digital Profile</title>
+
+<style>
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0b1220;
+  overflow: hidden;
+  color: white;
+}
+
+/* BACKGROUND FLOATING SHAPES */
+.bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bg span {
+  position: absolute;
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: rgba(56, 189, 248, 0.2);
+  animation: float 20s linear infinite;
+  border-radius: 50%;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) scale(0); }
+  100% { transform: translateY(-10vh) scale(1); }
+}
+
+/* CARD */
+.card {
+  position: relative;
+  z-index: 2;
+  background: rgba(30, 41, 59, 0.85);
+  backdrop-filter: blur(12px);
+  padding: 30px;
+  border-radius: 25px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.3);
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* PROFILE IMAGE */
+img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid #38bdf8;
+  object-fit: cover;
+  margin-bottom: 10px;
+  animation: pop 1s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+/* NAME */
+h1 {
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+/* TYPING EFFECT TEXT */
+.typing {
+  color: #38bdf8;
+  font-size: 14px;
+  margin-bottom: 15px;
+  min-height: 20px;
+}
+
+/* BUTTONS */
+a {
+  position: relative;
+  display: block;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: linear-gradient(45deg, #38bdf8, #0ea5e9);
+  color: black;
+  text-decoration: none;
+  font-weight: bold;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+a:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #38bdf8;
+}
+
+/* CLICK EFFECT */
+a:active {
+  transform: scale(0.96);
+}
+
+/* RIPPLE */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple 600ms linear;
+  background: rgba(255,255,255,0.6);
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING BACKGROUND -->
+<div class="bg"></div>
+
+<!-- CARD -->
+<div class="card">
+
+  <img src="profile.jpg" alt="Profile">
+
+  <h1>Teran Anuhas</h1>
+
+  <div class="typing" id="typing"></div>
+
+  <a href="https://www.linkedin.com/in/teran-anuhas" target="_blank">LinkedIn</a>
+  <a href="https://github.com/teran-anuhas" target="_blank">GitHub</a>
+  <a href="https://www.fiverr.com/" target="_blank">Fiverr</a>
+  <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+  <a href="https://www.instagram.com/" target="_blank">Instagram</a>
+  <a href="https://www.youtube.com/" target="_blank">YouTube</a>
+
+</div>
+
+<script>
+// FLOATING SHAPES
+const bg = document.querySelector(".bg");
+
+for (let i = 0; i < 25; i++) {
+  let span = document.createElement("span");
+  span.style.left = Math.random() * 100 + "vw";
+  span.style.animationDuration = (10 + Math.random() * 20) + "s";
+  span.style.width = span.style.height = (10 + Math.random() * 20) + "px";
+  bg.appendChild(span);
+}
+
+// TYPING EFFECT
+const text = "Freelancer | Designer | Voice Artist | Tech Creator 🇱🇰";
+let i = 0;
+function type() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(type, 60);
+  }
+}
+type();
+
+// RIPPLE EFFECT
+document.querySelectorAll("a").forEach(btn => {
+  btn.addEventListener("click", function(e) {
+    let ripple = document.createElement("span");
+    let rect = this.getBoundingClientRect();
+    let size = Math.max(rect.width, rect.height);
+
+    ripple.style.width = ripple.style.height = size + "px";
+    ripple.style.left = (e.clientX - rect.left - size/2) + "px";
+    ripple.style.top = (e.clientY - rect.top - size/2) + "px";
+    ripple.classList.add("ripple");
+
+    this.appendChild(ripple);
+
+    setTimeout(() => ripple.remove(), 600);
+  });
+});
+</script>
+
+</body>
+</html>
